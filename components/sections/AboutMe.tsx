@@ -7,7 +7,7 @@ import { CometCard } from "@/components/ui/comet-card";
 import TypingText from "@/components/effects/TypingText";
 
 const ABOUT_TEXT =
-  "Hello! I'm Albert John Agbo, a creative UI/UX Designer and Developer passionate about crafting exceptional digital experiences. I blend thoughtful design, modern web technologies, and interactive storytelling to create engaging and user-focused solutions.";
+  "Hello! I’m Albert John Agbo, a creative designer passionate about Digital & UI/UX, Branding & Identity, and Marketing & Advertising—crafting engaging, user-focused, and visually compelling experiences.";
 
 const AboutMe: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);

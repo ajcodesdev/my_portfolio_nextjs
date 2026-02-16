@@ -1,55 +1,41 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import Reveal from "@/components/animations/Reveal";
 import SkillCard from "@/components/ui/skill-card";
 
-const skillGroups = [
-  {
-    title: "Design",
-    items: [
-      {
-        label: "Figma",
-        src: "/images/figma.png",
-      },
-    ],
-  },
-  {
-    title: "Frontend",
-    items: [
-      {
-        label: "Next.js",
-        src: "/images/nextjs.png",
-      },
-      {
-        label: "React",
-        src: "/images/react.png",
-      },
-      {
-        label: "Vue",
-        src: "/images/vue.png",
-      },
-    ],
-  },
-  {
-    title: "Backend & DevOps",
-    items: [
-      {
-        label: "Laravel",
-        src: "/images/laravel.png",
-      },
-      {
-        label: "Docker",
-        src: "/images/docker.png",
-      },
-    ],
-  },
+const filters = ["All", "Frontend", "Backend"] as const;
+type SkillFilter = (typeof filters)[number];
+
+const skills = [
+  { label: "Figma", src: "https://cdn.simpleicons.org/figma/white", category: "All" },
+  { label: "Next.js", src: "https://cdn.simpleicons.org/nextdotjs/white", category: "Frontend" },
+  { label: "React", src: "https://cdn.simpleicons.org/react/white", category: "Frontend" },
+  { label: "Vue", src: "https://cdn.simpleicons.org/vuedotjs/white", category: "Frontend" },
+  { label: "Node.js", src: "https://cdn.simpleicons.org/nodedotjs/white", category: "Backend" },
+  { label: "Laravel", src: "https://cdn.simpleicons.org/laravel/white", category: "Backend" },
+  { label: "PHP", src: "https://cdn.simpleicons.org/php/white", category: "Backend" },
+  { label: "Docker", src: "https://cdn.simpleicons.org/docker/white", category: "Backend" },
 ];
 
 const Skills: React.FC = () => {
+  const [activeFilter, setActiveFilter] = useState<SkillFilter>("All");
+  const filteredSkills = useMemo(() => {
+    if (activeFilter === "All") return skills;
+    return skills.filter((skill) => skill.category === activeFilter);
+  }, [activeFilter]);
+
+  const columns = 4;
+  const bottomRowStartIndex =
+    activeFilter === "All"
+      ? Math.floor((filteredSkills.length - 1) / columns) * columns
+      : Number.POSITIVE_INFINITY;
+
   return (
     <section
       id="skills"
-      className="min-h-screen flex items-center justify-center px-4 py-5 scroll-mt-5"
+      className="min-h-screen flex items-start justify-center px-4 pt-20 pb-12 scroll-mt-5"
     >
       <div className="max-w-6xl mx-auto w-full">
         <Reveal variant="fade-up">
@@ -64,34 +50,57 @@ const Skills: React.FC = () => {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {skillGroups.map((group, index) => (
-            <Reveal
-              key={group.title}
-              variant="scale"
-              delay={0.15 + index * 0.12}
-              className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 shadow-2xl"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xl font-semibold text-white">
-                  {group.title}
-                </h3>
-                <span className="text-xs text-white/40">
-                  {group.items.length} items
-                </span>
-              </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                {group.items.map((item) => (
+        <Reveal variant="fade-up" delay={0.15}>
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setActiveFilter(filter)}
+                className={`rounded-full px-5 py-2 text-xs uppercase tracking-[0.22em] transition-all ${
+                  activeFilter === filter
+                    ? "text-white border border-white/60 shadow-[0_0_14px_rgba(255,255,255,0.25)]"
+                    : "text-white/60 border border-white/15 hover:text-white hover:border-white/40"
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal variant="scale" delay={0.2}>
+          <motion.div
+            key={activeFilter}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredSkills.map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25, delay: index * 0.03 }}
+                >
                   <SkillCard
-                    key={item.label}
                     name={item.label}
                     src={item.src}
+                    className={
+                      activeFilter === "All" && index >= bottomRowStartIndex
+                        ? "translate-y-3"
+                        : undefined
+                    }
+                    labelPosition="bottom"
                   />
-                ))}
-              </div>
-            </Reveal>
-          ))}
-        </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  Home,
+  User,
+  Sparkles,
+  Briefcase,
+  Image as ImageIcon,
+  Mail,
+} from "lucide-react";
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#home", icon: Home },
+  { label: "About", href: "#about", icon: User },
+  { label: "Skills", href: "#skills", icon: Sparkles },
+  { label: "Projects", href: "#projects", icon: Briefcase },
+  { label: "Gallery", href: "#gallery", icon: ImageIcon },
+  { label: "Contact", href: "#contact", icon: Mail },
 ];
 
 const Navbar: React.FC = () => {
@@ -24,7 +32,7 @@ const Navbar: React.FC = () => {
     if (typeof window === "undefined") return;
     const sections = navLinks
       .map((link) => document.querySelector(link.href))
-      .filter((el): el is Element => Boolean(el));
+      .filter((el): el is HTMLElement => Boolean(el));
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(
@@ -37,7 +45,7 @@ const Navbar: React.FC = () => {
         }
       },
       {
-        rootMargin: "-25% 0px -60% 0px",
+        rootMargin: "-30% 0px -50% 0px",
         threshold: [0.2, 0.4, 0.6, 0.8],
       }
     );
@@ -46,26 +54,44 @@ const Navbar: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
+  const handleClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    event.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveHref(href);
+    }
+  };
+
   return (
     <nav
-      className="fixed top-4 right-4 sm:top-6 sm:right-8 z-50"
+      className="fixed right-6 top-1/2 z-50 hidden -translate-y-1/2 md:block"
       aria-label="Primary"
     >
-      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 px-4 sm:px-6 py-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.35)] max-w-[90vw]">
-        {navLinks.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            onClick={() => setActiveHref(link.href)}
-            className={`text-[0.7rem] sm:text-sm uppercase tracking-[0.18em] transition-colors ${
-              activeHref === link.href
-                ? "text-white"
-                : "text-white/60 hover:text-white"
-            }`}
-          >
-            {link.label}
-          </a>
-        ))}
+      <div className="relative flex flex-col items-center gap-5">
+        {navLinks.map((link) => {
+          const Icon = link.icon;
+          const isActive = activeHref === link.href;
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              aria-label={link.label}
+              aria-current={isActive ? "page" : undefined}
+              onClick={(event) => handleClick(event, link.href)}
+              className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                isActive
+                  ? "text-white shadow-[0_0_16px_rgba(255,255,255,0.45)]"
+                  : "text-white/55 hover:text-white hover:scale-105"
+              }`}
+            >
+              <Icon className="h-5 w-5" strokeWidth={1.6} />
+            </a>
+          );
+        })}
       </div>
     </nav>
   );
