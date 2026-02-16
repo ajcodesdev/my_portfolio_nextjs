@@ -30,7 +30,7 @@ const AboutMe: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           <div className="lg:col-span-2">
             <Reveal variant="fade-up">
-              <h2 className="text-5xl bbh-bogle-regular text-white mb-8 text-center lg:text-left">
+              <h2 className="text-3xl md:text-5xl bbh-bogle-regular text-white mb-8 text-center lg:text-left">
                 About Me
               </h2>
             </Reveal>
@@ -67,9 +67,9 @@ const AboutMe: React.FC = () => {
           <Reveal
             variant="scale"
             delay={0.15}
-            className="lg:col-span-1 h-full min-h-[400px] w-full flex items-center justify-center lg:ml-20"
+            className="lg:col-span-1 h-full min-h-[300px] md:min-h-[400px] w-full flex items-center justify-center lg:ml-10"
           >
-            <CometCard className="w-80 h-96">
+            <CometCard className="w-64 h-80 md:w-80 md:h-96">
               <div className="w-full h-full rounded-2xl overflow-hidden">
                 <img
                   src="/images/card.png"

@@ -31,15 +31,15 @@ const Hero: React.FC = () => {
         >
           <Threads amplitude={1.5} distance={0.4} enableMouseInteraction />
         </div>
-        <div className="flex flex-col items-center justify-center z-10">
+        <div className="flex flex-col items-center justify-center z-10 px-4">
           <div className="relative text-center">
-            <div className="absolute -top-8 left-0">
+            <div className="absolute -top-8 left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0">
               <Reveal variant="fade-down">
                 <TypingAnimation />
               </Reveal>
             </div>
             <Reveal variant="fade-up" delay={0.05}>
-              <h1 className="text-9xl bbh-bogle-regular text-white mb-4">
+              <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl bbh-bogle-regular text-white mb-4">
                 PORTFOLIO
               </h1>
             </Reveal>

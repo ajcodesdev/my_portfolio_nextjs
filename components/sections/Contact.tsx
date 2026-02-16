@@ -70,7 +70,7 @@ const Contact: React.FC = () => {
 
       <div className="relative z-10 max-w-4xl mx-auto w-full">
         <Reveal variant="fade-up">
-          <h2 className="text-5xl bbh-bogle-regular text-white mb-4 text-center">
+          <h2 className="text-3xl md:text-5xl bbh-bogle-regular text-white mb-4 text-center">
             Contact Me
           </h2>
         </Reveal>

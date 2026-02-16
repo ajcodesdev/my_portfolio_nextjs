@@ -27,7 +27,7 @@ const Projects: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto">
         <Reveal variant="fade-up">
-          <h2 className="text-5xl bbh-bogle-regular text-white mb-4 text-center">
+          <h2 className="text-3xl md:text-5xl bbh-bogle-regular text-white mb-4 text-center">
             Recent Projects
           </h2>
         </Reveal>
@@ -80,7 +80,7 @@ const Projects: React.FC = () => {
                           delay: index * 0.3,
                         }
                   }
-                  className="relative h-80 w-72 mx-auto cursor-pointer"
+                  className="relative h-80 w-full max-w-72 mx-auto cursor-pointer"
                   onClick={() =>
                     setFlippedCard(
                       flippedCard === project.id ? null : project.id

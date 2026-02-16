@@ -8,6 +8,8 @@ import {
   Briefcase,
   Image as ImageIcon,
   Mail,
+  Menu,
+  X,
 } from "lucide-react";
 
 const navLinks = [
@@ -21,6 +23,7 @@ const navLinks = [
 
 const Navbar: React.FC = () => {
   const [activeHref, setActiveHref] = useState("#home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -63,37 +66,76 @@ const Navbar: React.FC = () => {
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
       setActiveHref(href);
+      setMobileMenuOpen(false);
     }
   };
 
   return (
-    <nav
-      className="fixed right-6 top-1/2 z-50 hidden -translate-y-1/2 md:block"
-      aria-label="Primary"
-    >
-      <div className="relative flex flex-col items-center gap-5">
-        {navLinks.map((link) => {
-          const Icon = link.icon;
-          const isActive = activeHref === link.href;
-          return (
-            <a
-              key={link.href}
-              href={link.href}
-              aria-label={link.label}
-              aria-current={isActive ? "page" : undefined}
-              onClick={(event) => handleClick(event, link.href)}
-              className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
-                isActive
-                  ? "text-white shadow-[0_0_16px_rgba(255,255,255,0.45)]"
-                  : "text-white/55 hover:text-white hover:scale-105"
-              }`}
-            >
-              <Icon className="h-5 w-5" strokeWidth={1.6} />
-            </a>
-          );
-        })}
-      </div>
-    </nav>
+    <>
+      {/* Mobile menu button */}
+      <button
+        type="button"
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        className="fixed top-4 right-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white md:hidden"
+        aria-label="Toggle menu"
+      >
+        {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+      </button>
+
+      {/* Mobile menu overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-40 bg-black/90 backdrop-blur-md md:hidden">
+          <nav className="flex h-full flex-col items-center justify-center gap-6">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const isActive = activeHref === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(event) => handleClick(event, link.href)}
+                  className={`flex items-center gap-3 text-lg transition-all ${
+                    isActive ? "text-white" : "text-white/60 hover:text-white"
+                  }`}
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.6} />
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      )}
+
+      {/* Desktop nav */}
+      <nav
+        className="fixed right-6 top-1/2 z-50 hidden -translate-y-1/2 md:block"
+        aria-label="Primary"
+      >
+        <div className="relative flex flex-col items-center gap-5">
+          {navLinks.map((link) => {
+            const Icon = link.icon;
+            const isActive = activeHref === link.href;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-label={link.label}
+                aria-current={isActive ? "page" : undefined}
+                onClick={(event) => handleClick(event, link.href)}
+                className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                  isActive
+                    ? "text-white shadow-[0_0_16px_rgba(255,255,255,0.45)]"
+                    : "text-white/55 hover:text-white hover:scale-105"
+                }`}
+              >
+                <Icon className="h-5 w-5" strokeWidth={1.6} />
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+    </>
   );
 };
 

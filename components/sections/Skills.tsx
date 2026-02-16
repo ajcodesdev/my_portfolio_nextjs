@@ -9,14 +9,14 @@ const filters = ["All", "Frontend", "Backend"] as const;
 type SkillFilter = (typeof filters)[number];
 
 const skills = [
-  { label: "Figma", src: "https://cdn.simpleicons.org/figma/white", category: "All" },
+  { label: "Figma", src: "https://cdn.simpleicons.org/figma", category: "All" },
   { label: "Next.js", src: "https://cdn.simpleicons.org/nextdotjs/white", category: "Frontend" },
-  { label: "React", src: "https://cdn.simpleicons.org/react/white", category: "Frontend" },
-  { label: "Vue", src: "https://cdn.simpleicons.org/vuedotjs/white", category: "Frontend" },
-  { label: "Node.js", src: "https://cdn.simpleicons.org/nodedotjs/white", category: "Backend" },
-  { label: "Laravel", src: "https://cdn.simpleicons.org/laravel/white", category: "Backend" },
-  { label: "PHP", src: "https://cdn.simpleicons.org/php/white", category: "Backend" },
-  { label: "Docker", src: "https://cdn.simpleicons.org/docker/white", category: "Backend" },
+  { label: "React", src: "https://cdn.simpleicons.org/react", category: "Frontend" },
+  { label: "Vue", src: "https://cdn.simpleicons.org/vuedotjs", category: "Frontend" },
+  { label: "Node.js", src: "https://cdn.simpleicons.org/nodedotjs", category: "Backend" },
+  { label: "Laravel", src: "https://cdn.simpleicons.org/laravel", category: "Backend" },
+  { label: "PHP", src: "https://cdn.simpleicons.org/php", category: "Backend" },
+  { label: "Docker", src: "https://cdn.simpleicons.org/docker", category: "Backend" },
 ];
 
 const Skills: React.FC = () => {
@@ -39,7 +39,7 @@ const Skills: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto w-full">
         <Reveal variant="fade-up">
-          <h2 className="text-5xl bbh-bogle-regular text-white mb-4 text-center">
+          <h2 className="text-3xl md:text-5xl bbh-bogle-regular text-white mb-4 text-center">
             Skills
           </h2>
         </Reveal>
@@ -75,7 +75,7 @@ const Skills: React.FC = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-10"
           >
             <AnimatePresence mode="popLayout">
               {filteredSkills.map((item, index) => (

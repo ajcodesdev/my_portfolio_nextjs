@@ -36,7 +36,7 @@ const Gallery: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto w-full">
         <Reveal variant="fade-up">
-          <h2 className="text-5xl bbh-bogle-regular text-white mb-4 text-center">
+          <h2 className="text-3xl md:text-5xl bbh-bogle-regular text-white mb-4 text-center">
             Gallery
           </h2>
         </Reveal>
@@ -48,7 +48,12 @@ const Gallery: React.FC = () => {
         </Reveal>
 
         <Reveal variant="fade-up" delay={0.2}>
-          <ChromaGrid items={galleryItems} columns={3} rows={2} />
+          <div className="hidden md:block">
+            <ChromaGrid items={galleryItems} columns={3} rows={2} />
+          </div>
+          <div className="md:hidden">
+            <ChromaGrid items={galleryItems} columns={1} rows={3} />
+          </div>
         </Reveal>
       </div>
     </section>

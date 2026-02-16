@@ -4,16 +4,8 @@ import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 
 const texts = [
-  { text: "Explore Albert John Agbo's.", highlight: "Albert John Agbo" },
-  { text: "Discover my UI/UX and graphic work.", highlight: "UI/UX" },
-  { text: "See modern web and design projects.", highlight: "modern" },
-  { text: "Experience design with purpose and impact.", highlight: "impact" },
-  { text: "Browse my featured design projects.", highlight: "featured" },
-  { text: "View clean and intuitive interfaces.", highlight: "interfaces" },
-  { text: "Discover creative branding solutions.", highlight: "branding" },
-  { text: "See visuals crafted for real users.", highlight: "users" },
-  { text: "Explore interactive web experiences.", highlight: "interactive" },
-  { text: "View designs built with clarity and focus.", highlight: "clarity" }
+  { text: "This is Albert John Agbo's", highlight: "Albert John Agbo" },
+  { text: "Explore Albert John Agbo's", highlight: "Albert John Agbo" },
 ];
 
 
@@ -68,7 +60,7 @@ const TypingAnimation: React.FC = () => {
   };
 
   return (
-    <div className="text-2xl text-white mb-0 h-8 self-start">
+    <div className="text-sm sm:text-lg md:text-2xl text-white mb-0 h-6 sm:h-8 self-start">
       <span className="bbh-bogle-regular">{renderText()}</span>
       {!prefersReducedMotion && <span className="animate-pulse">|</span>}
     </div>
